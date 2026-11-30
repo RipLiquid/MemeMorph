@@ -1,7 +1,7 @@
 # MemeMorph
 ![Python](https://img.shields.io/badge/Python-3.11+-blue) ![MediaPipe](https://img.shields.io/badge/MediaPipe-Tasks-orange) ![OpenCV](https://img.shields.io/badge/OpenCV-Real--Time-green) ![Azure](https://img.shields.io/badge/Azure-App%20Configuration-0078D4) ![CI](https://github.com/RipLiquid/MemeMorph/actions/workflows/ci.yml/badge.svg)
 
-**MemeMorph** is a real-time computer vision reaction engine that detects facial expressions, hand gestures, and body poses from a webcam and triggers animated meme overlays. It combines MediaPipe face, hand, and pose tracking with personalized neutral-face calibration, configurable reaction thresholds, automated tests, GitHub Actions CI, and optional Azure App Configuration.
+MemeMorph watches your webcam for facial expressions, hand gestures, and body poses. When a reaction matches, it plays an animated overlay on the camera feed.
 
 ## Features
 - Real-time facial expression, hand gesture, and body pose tracking
