@@ -142,33 +142,11 @@ pip install -r requirements.txt
 python src\main.py
 ```
 
-## Testing
-Run the complete test suite without a webcam:
-```powershell
-python -m unittest discover -s tests -v
-```
-Current coverage includes:
-- neutral baseline and delta calculations
-- Speed and eyebrow calibration logic
-- surprised, sad, side-eye, and Jerry reactions
-- thumbs-up and thumb-point geometry
-- facepalm and Absolute Cinema detection
-- reaction enable/disable configuration
-- detector registry consistency
-- reaction priority behavior
+## Testing and CI
 
-Current suite:
-```text
-30 tests
-OK
-```
+Run `python -m unittest discover -s tests -v` from the repository root. The suite covers calibration, reaction rules, geometry, configuration, and priority without using a webcam.
 
-## Continuous Integration
-GitHub Actions runs the test suite automatically on every push and pull request to `main`.
-```text
-Checkout → Python 3.11 → Install dependencies → Run unit tests → Pass / Fail
-```
-Workflow: `.github/workflows/ci.yml`
+[GitHub Actions](.github/workflows/ci.yml) runs the same command with Python 3.11 on pushes and pull requests targeting `main`.
 
 ## Project Structure
 ```text
