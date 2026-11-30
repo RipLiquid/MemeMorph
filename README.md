@@ -87,31 +87,26 @@ Azure loads `MemeMorph:*` keys through `DefaultAzureCredential`. For example, se
 | `1`–`9`, `0` | Manually trigger reactions for testing |
 
 ## Quick Start
-### Windows
+
+On Windows, use Python 3.11 or newer and run these commands in PowerShell.
+
 ```powershell
 git clone https://github.com/RipLiquid/MemeMorph.git
 cd MemeMorph
 .\scripts\setup.ps1
 .\.venv\Scripts\python.exe src\main.py
 ```
-The setup script:
-- checks for Python
-- creates `.venv`
-- installs dependencies
-- creates required directories
-- downloads the MediaPipe face, hand, and pose model files
-- checks reaction media
-- detects Azure configuration
-- runs the automated test suite
 
-Third-party meme GIFs are intentionally not committed to the public repository. Add your own media to `assets/reactions/` using the expected filenames shown by the setup script.
+[The setup script](scripts/setup.ps1) installs dependencies, downloads the three MediaPipe model files, and runs the tests. Add your own reaction media to `assets/reactions/` using the filenames it reports.
 
 ## Manual Setup
+
+Place `face_landmarker.task`, `hand_landmarker.task`, and `pose_landmarker_lite.task` in `models/` first. The setup script lists the model download URLs. Then create the environment and launch the app.
+
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-python src\main.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe src\main.py
 ```
 
 ## Testing
