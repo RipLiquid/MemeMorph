@@ -42,11 +42,10 @@ Eyes squinted OR blink change
 Using multiple signals and a personalized baseline helps reduce false detections caused by normal blinking, resting expressions, and unrelated movement.
 
 ## Personalized Calibration
-At startup, MemeMorph learns the user's neutral expression before automatic reactions are enabled:
-```text
-WARMING UP → LEARNING NEUTRAL → VALIDATING → ARMING REACTION ENGINE → READY
-```
-The neutral baseline is built from median samples instead of a single frame, making it more resistant to noisy readings and temporary tracking errors.
+
+Look at the camera with a relaxed expression at startup and wait for **Ready**. Press `R` to repeat calibration after adjusting your camera or lighting.
+
+MemeMorph uses the median of several frames as your neutral baseline. Reactions that depend on facial changes measure movement relative to that baseline.
 
 ## Performance
 The interface stays at **1920×1080**, while AI inference runs on a smaller **640×360** frame. MediaPipe landmarks are normalized, so detections still map correctly to the full-resolution output.
