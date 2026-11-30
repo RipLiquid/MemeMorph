@@ -4,17 +4,11 @@
 MemeMorph watches your webcam for facial expressions, hand gestures, and body poses. When a reaction matches, it plays an animated overlay on the camera feed.
 
 ## Features
-- Real-time facial expression, hand gesture, and body pose tracking
-- 10 reaction types with animated overlays
-- Personalized neutral-face calibration to reduce false triggers
-- 1920×1080 output with lower-resolution AI inference for better performance
-- Independent face, hand, and pose detection cadences
-- Reaction priority system for overlapping gestures
-- Local JSON configuration with optional Azure App Configuration overrides
-- 30 automated unit tests covering reactions, calibration, geometry, and priority
-- GitHub Actions CI on pushes and pull requests
-- Automated Windows setup script
-- Manual reaction testing and debug controls
+
+- Trigger ten reactions by moving your face, hands, or body.
+- Calibrate to your resting expression to reduce accidental triggers.
+- Use the number keys to preview overlays and the debug controls to inspect tracking.
+- Tune reaction thresholds locally or through optional Azure App Configuration.
 
 ## Reactions
 | Key | Reaction | Detection |
