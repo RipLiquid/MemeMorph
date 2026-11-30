@@ -81,29 +81,14 @@ Absolute Cinema
 The priority list and detector registry are isolated in `src/reaction_engine.py`, making future reactions easier to add without modifying the main application loop.
 
 ## Azure App Configuration
-MemeMorph works completely locally by default. `config/reaction_defaults.json` provides the fallback settings, while Azure App Configuration can optionally override thresholds at startup.
-```text
-Local JSON defaults
-        ↓
-Azure available? ── No ──→ Use local settings
-        │
-       Yes
-        ↓
-Apply MemeMorph:* overrides
-        ↓
-Final runtime configuration
-```
-Example Azure keys:
-```text
-MemeMorph:reactions:speed:squint_delta_min
-MemeMorph:reactions:speed:brow_down_delta_min
-MemeMorph:reactions:eyebrow:brow_asymmetry_delta_min
-```
-Set the endpoint for the current PowerShell session:
+
+MemeMorph starts with [local reaction defaults](config/reaction_defaults.json). For optional Azure overrides, set the endpoint in PowerShell before starting the app.
+
 ```powershell
 $Env:AZURE_APPCONFIG_ENDPOINT="https://YOUR-STORE.azconfig.io"
 ```
-Authentication uses `DefaultAzureCredential`, so Azure credentials are not hard-coded into the repository. Webcam frames remain local; Azure is used only for optional configuration values.
+
+Azure loads `MemeMorph:*` keys through `DefaultAzureCredential`. For example, set `MemeMorph:reactions:speed:squint_delta_min` to tune the Speed reaction. Local defaults remain in use if the endpoint is unset or unreachable. Webcam frames stay on the device.
 
 ## Controls
 | Key | Action |
