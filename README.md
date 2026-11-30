@@ -48,14 +48,8 @@ Look at the camera with a relaxed expression at startup and wait for **Ready**. 
 MemeMorph uses the median of several frames as your neutral baseline. Reactions that depend on facial changes measure movement relative to that baseline.
 
 ## Performance
-The interface stays at **1920×1080**, while AI inference runs on a smaller **640×360** frame. MediaPipe landmarks are normalized, so detections still map correctly to the full-resolution output.
-```text
-Face detection: every frame
-Hand detection: every 2 frames
-Pose detection: every 4 frames
-Face landmark drawing: reduced when enabled
-```
-This keeps the UI sharp while reducing unnecessary inference work.
+
+The camera view renders at **1920×1080**. MediaPipe analyzes **640×360** frames and maps the landmarks back to the full-size view. By default, face tracking runs every frame, hands every second frame, and pose every fourth frame.
 
 ## Reaction Priority
 Some gestures can overlap, so the reaction engine evaluates more specific gestures first:
